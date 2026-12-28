@@ -1,0 +1,11 @@
+[package]
+name = "hyphens"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+# 仅用于解压 include_bytes! 内嵌的 zlib 词典数据；纯 Rust 实现。
+miniz_oxide = "0.9"
