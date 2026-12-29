@@ -1,24 +1,32 @@
-# Gecko hyphenation dictionaries (暂存)
+# Gecko hyphenation dictionaries (staging area)
 
-来源：`github.com/mozilla/gecko-dev`（mozilla-central 镜像）`intl/locales/<lang>/hyphenation/`。
-下载时间：2026-12-28。共 46 种语言，约 2.8MB，全部声明 `UTF-8`。
+Source: `github.com/mozilla/gecko-dev` (mozilla-central mirror),
+`intl/locales/<lang>/hyphenation/`.
+Downloaded 2026-12-28. 46 languages, ~2.8MB total, all declared `UTF-8`.
 
-## 命名
+## Naming
 
-`<lang>__hyph_<name>.dic`，`__` 前为 locale 目录名（与 CSS `lang` 对应，如 `en-US`、`de-1996`）。
+`<lang>__hyph_<name>.dic`, where the part before `__` is the locale directory
+name (corresponds to the CSS `lang` attribute, e.g. `en-US`, `de-1996`).
 
-## 许可状态（重要）
+## License status (important)
 
-- 这些文件在 mozilla-central 中 2016 年后入库，无独立许可头的文件**按 Mozilla 政策视为 MPL-2.0**（在 Servo `deny.toml` 允许列表内）；
-- **逐语言原始许可文件已下载到 `licenses/<lang>/`**，核查结论见
-  `../THIRD_PARTY_LICENSES.md`（要点：**it 为 LGPL+LPPL copyleft，有分发
-  兼容性风险**；en-US/bg 为 BSD-style；10 种印度/东南亚语言为 MIT；其余
-  多为 LPPL 的 hyph-utf8 TeX patterns）；
-- en-US 的许可链已核查（BSD-style + plain-TeX 公有领域 + TUGboat 自由使用），见 `README_hyph_en_US.txt`（随本目录保存）；
-- 各语言的 `.hyf` 例外文件**未下载**：是 Mozilla 编译的二进制（魔数 `Hyf0`），首期不使用。
+- These files entered mozilla-central after 2016; files without a standalone
+  license header are **treated as MPL-2.0 under Mozilla policy** (within the
+  Servo `deny.toml` allowlist);
+- **Per-language original license files are downloaded to `licenses/<lang>/`**;
+  audit conclusions are in `../THIRD_PARTY_LICENSES.md` (key points: **it is
+  LGPL+LPPL copyleft and carries distribution compatibility risk**; en-US/bg are
+  BSD-style; 10 Indic/Southeast Asian languages are MIT; the rest are mostly
+  LPPL hyph-utf8 TeX patterns);
+- The en-US license chain has been audited (BSD-style + plain-TeX public domain
+  + TUGboat free-use), see `README_hyph_en_US.txt` (kept in this directory);
+- The per-language `.hyf` exception files are **not downloaded**: they are
+  Mozilla-compiled binaries (magic `Hyf0`) and are not used in this phase.
 
-## 验证
+## Verification
 
-已用 `docs2/hyphenation-matcher-reference.rs` 的 `Dictionary::parse` 全量解析通过（46/46 UTF-8 无 panic）；
-拉丁语系以 "hyphenation"、西里尔/天城文等以其本语言样本词验证产出合理断点；
-en-US 与 pyphen（libhyphen 权威移植）输出逐词一致。
+All 46 dictionaries parse without panic via the `Dictionary::parse` reference
+implementation (46/46 UTF-8). Latin-script languages were spot-checked with
+"hyphenation", Cyrillic/Devanagari and others with native sample words, and
+en-US output matches pyphen (the authoritative libhyphen port) word for word.
