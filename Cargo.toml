@@ -5,7 +5,6 @@ edition = "2024"
 description = "Yet another text hyphenation for Rust."
 license = "Mozilla Public License 2.0"
 repository = "https://github.com/ralgond/hyphens"
-homepage = "https://github.com/ralgond/hyphens"
 readme = "README.md"
 keywords = ["hyphenation", "hyphens", "hyphen", "text", "typesetting"]
 categories = [] 
