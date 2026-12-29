@@ -9,7 +9,7 @@ matcher with 46 libhyphen-format dictionaries embedded in the compiled library.
   (pure Rust, used only to inflate the embedded dictionaries).
 - Case-insensitive, UTF-8 safe, thread-safe (dictionaries are lazily inflated
   and parsed once, then shared).
-- Rust API plus a plain C ABI (UTF-8 and UTF-16 entry points).
+- Rust API (UTF-8 and UTF-16 entry points).
 
 ## Algorithm
 
@@ -91,7 +91,7 @@ assert!(dictionary_for("fr-FR").is_none());
 You can also parse your own `.dic` text (e.g. a custom dictionary) with
 `Dictionary::parse(dic_text, None)`; note that Gecko's compiled binary `.hyf`
 exception files (magic `Hyf0`) are not supported, while plain exception words
-embedded in `.dic` files work.
+embedded in `.dic` files work.          
 
 ## Adding or updating a dictionary
 

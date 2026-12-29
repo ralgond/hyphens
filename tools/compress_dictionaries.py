@@ -1,8 +1,8 @@
 """Compress resources/hyphenation/dictionary/hyph_*.dic to .dic.zlib.
 
 The Rust crate embeds the .zlib blobs via include_bytes! and inflates them
-at first use (miniz_oxide), so the built DLL/rlib carries the dictionaries
-in compressed form. Run after adding or updating a dictionary:
+at first use (miniz_oxide), so the built rlib carries the dictionaries in
+compressed form. Run after adding or updating a dictionary:
 
     python tools/compress_dictionaries.py
 """
